@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIF-Keychain</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#eee;padding:16px;max-width:520px;margin:auto}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:#999;font-size:13px;margin-bottom:16px}
+.card{background:#1c1c1c;border-radius:14px;padding:14px;margin-bottom:14px}
+button,.btn{background:#6c5ce7;color:#fff;border:0;border-radius:10px;padding:12px 14px;font-size:16px;width:100%;cursor:pointer}
+button:disabled{opacity:.5}.row{display:flex;gap:8px;margin:10px 0}.row label{flex:1;background:#262626;border-radius:10px;padding:10px;text-align:center;font-size:14px}
+.row input{margin-right:6px}#status{font-size:14px;color:#bbb;min-height:20px;margin-top:10px;white-space:pre-line}
+#preview{display:none;margin:12px auto 0;width:120px;height:140px;border-radius:14px;background:#000}
+.item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #2a2a2a}.item:last-child{border:0}
+.item img{width:48px;height:56px;border-radius:8px;background:#000;object-fit:cover}.item .n{flex:1;font-size:14px;word-break:break-all}
+.item .s{font-size:12px;color:#888}.item button{width:auto;padding:8px 10px;font-size:13px}.del{background:#c0392b}.show{background:#2d3436}
+.bar{height:6px;background:#262626;border-radius:3px;overflow:hidden;margin-top:8px}.bar div{height:100%;background:#6c5ce7;width:0}
+</style></head><body>
+<h1>GIF-Keychain</h1><div class="sub" id="space">…</div>
+<div class="card">
+<input type="file" id="file" accept="image/gif,image/*" style="display:none">
+<button id="pick">GIF auswählen</button>
+<div class="row"><label><input type="radio" name="mode" value="cover" checked>Füllen</label><label><input type="radio" name="mode" value="contain">Ganz zeigen</label></div>
+<img id="preview" alt="">
+<div class="bar"><div id="prog"></div></div>
+<div id="status"></div>
+</div>
+<div class="card"><b>Auf dem Anhänger</b><div id="list"></div></div>
+<script>
